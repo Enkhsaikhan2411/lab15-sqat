@@ -3,8 +3,7 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
+ * <p>add, subtract, multiply, divide үйлдлүүдтэй.</p>
  */
 public final class Calculator {
 
@@ -18,8 +17,19 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /** Хоёр тооны үржвэр. int-ийн хязгаараас халивал ArithmeticException шиднэ. */
+    public int multiply(int a, int b) {
+        return Math.multiplyExact(a, b);
+    }
 
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /**
+     * Хоёр тооны бүхэл хуваалт (0-ийг чиглэн таслана). b == 0 үед IllegalArgumentException шиднэ.
+     * Анхаар: divide(Integer.MIN_VALUE, -1) нь int-ийн хязгаараас халж MIN_VALUE буцаана.
+     */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        return a / b;
+    }
 }
