@@ -17,12 +17,15 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /** Хоёр тооны үржвэр. int-ийн хязгаараас халивал ArithmeticException шиднэ. */
     public int multiply(int a, int b) {
-        return a * b;
+        return Math.multiplyExact(a, b);
     }
 
-    /** Хоёр тооны бүхэл хуваалт (0-ийг чиглэн таслана). b == 0 үед IllegalArgumentException шиднэ. */
+    /**
+     * Хоёр тооны бүхэл хуваалт (0-ийг чиглэн таслана). b == 0 үед IllegalArgumentException шиднэ.
+     * Анхаар: divide(Integer.MIN_VALUE, -1) нь int-ийн хязгаараас халж MIN_VALUE буцаана.
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");

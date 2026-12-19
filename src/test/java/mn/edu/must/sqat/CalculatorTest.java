@@ -60,6 +60,18 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: хязгаарын утга, халилтгүй")
+    void multiplyMaxByOne() {
+        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ийн хязгаараас халвал ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
     @DisplayName("divide: тэнцүү хуваагдана")
     void divideExact() {
         assertEquals(5, calc.divide(10, 2));
